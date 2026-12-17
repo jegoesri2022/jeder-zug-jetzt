@@ -1,0 +1,77 @@
+{
+    "AllNodes": [
+        {
+            "NodeName": "__DATASTORE_HOST__",
+            "DataStoreTypes": [ "Relational" ],
+            "Role": [ "DataStore" ]
+        },
+        {
+            "NodeName": "__PORTAL_HOST__",
+            "Role": [ "Portal", "WebAdaptor" ],
+            "WebAdaptorConfig": [ { "Role": "Portal" } ]
+        },
+        {
+            "NodeName": "__SERVER_HOST__",
+            "Role": [ "Server", "WebAdaptor" ],
+            "WebAdaptorConfig": [ { "Role": "Server" } ]
+        }
+    ],
+    "ConfigData": {
+        "Version": "__ENTERPRISE_VERSION__",
+        "ServerContext": "server",
+        "PortalContext": "portal",
+        "ServerRole": "GeneralPurposeServer",
+        "Credentials": {
+            "ServiceAccount": {
+                "UserName": "__SERVICE_USER__",
+                "Password": "__SERVICE_PASSWORD__",
+                "IsDomainAccount": false,
+                "IsMSAAccount": false
+            }
+        },
+        "Server": {
+            "LicenseFilePath": "__SERVER_LICENSE__",
+            "Installer": {
+                "Path": "__SERVER_INSTALLER__",
+                "InstallDir": "C:\\ArcGIS\\Server"
+            },
+            "ServerDirectoriesRootLocation": "C:\\arcgisserver\\directories",
+            "ConfigStoreLocation": "C:\\arcgisserver\\config-store",
+            "PrimarySiteAdmin": {
+                "UserName": "siteadmin",
+                "Password": "__SITEADMIN_PASSWORD__"
+            }
+        },
+        "Portal": {
+            "LicenseFilePath": "__PORTAL_LICENSE__",
+            "PortalLicenseUserTypeId": "__PORTAL_USERTYPE_ID__",
+            "Installer": {
+                "Path": "__PORTAL_INSTALLER__",
+                "InstallDir": "C:\\ArcGIS\\Portal",
+                "ContentDir": "C:\\arcgisportal"
+            },
+            "ContentDirectoryLocation": "C:\\arcgisportal\\content",
+            "PortalAdministrator": {
+                "UserName": "portaladmin",
+                "Email": "__ADMIN_EMAIL__",
+                "Password": "__PORTALADMIN_PASSWORD__",
+                "SecurityQuestionIndex": 1,
+                "SecurityAnswer": "__SECURITY_ANSWER__"
+            }
+        },
+        "DataStore": {
+            "ContentDirectoryLocation": "C:\\arcgisdatastore",
+            "EnableFailoverOnPrimaryStop": false,
+            "Installer": {
+                "Path": "__DATASTORE_INSTALLER__",
+                "InstallDir": "C:\\ArcGIS\\DataStore"
+            }
+        },
+        "WebAdaptor": {
+            "AdminAccessEnabled": true,
+            "Installer": {
+                "Path": "__WEBADAPTOR_INSTALLER__"
+            }
+        }
+    }
+}

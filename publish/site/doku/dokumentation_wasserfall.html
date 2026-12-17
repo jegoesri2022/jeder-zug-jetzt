@@ -1,0 +1,152 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wasserfall – wer hat was beigetragen (16.12.2026)</title>
+<style>
+  :root { --navy:#10192B; --blau:#14233C; --akzent:#F2A541; --glow:#FFB75A; --netz:#79B8FF; --sek:#DDE6F5; --rand:rgba(121,184,255,.25); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--navy); color: #fff; font-family: "Segoe UI", system-ui, sans-serif; }
+  header { padding: 14px 20px 6px; } h1 { margin: 0; font-size: 22px; } h1 b { color: var(--akzent); }
+  .sub { color: var(--sek); font-size: 13px; padding: 0 20px 10px; max-width: 1200px; line-height: 1.5; }
+  .box { background: var(--blau); border: 1px solid var(--rand); border-radius: 8px; margin: 0 20px 16px; padding: 12px 14px; overflow-x: auto; }
+  h2 { margin: 0 0 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--netz); }
+  .legende { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--sek); margin: 4px 0 10px; }
+  .legende i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; }
+  #chart { overflow-x: auto; } #chart svg { min-width: 2300px; }
+  svg text { font-family: "Segoe UI", system-ui, sans-serif; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  th { text-align: left; color: var(--netz); font-weight: 600; padding: 4px 8px; border-bottom: 1px solid var(--rand); }
+  td { padding: 5px 8px; border-bottom: 1px solid rgba(121,184,255,.1); vertical-align: top; color: var(--sek); }
+  td b { color: #fff; } .st { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #1d3354; white-space: nowrap; }
+  .hinweis { font-size: 12px; color: var(--sek); opacity: .9; line-height: 1.5; }
+  .filter { display: flex; gap: 6px; margin-bottom: 8px; } .filter button { background: var(--navy); color: var(--sek); border: 1px solid var(--rand); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  .filter button.an { border-color: var(--akzent); color: var(--akzent); }
+</style>
+</head>
+<body>
+<header><h1>Jeder Zug. <b>Jetzt.</b> · Wasserfall: wer hat was beigetragen</h1></header>
+<div class="sub">Arbeitsstand 16.12.2026, ca. 13:40 bis 23:15 (aktualisiert 23:15; Zeitachse scrollbar, sie startet bei den neuesten Beiträgen). Eine Zeile je Person, ein Balken je Arbeitsblock, von links (früh) nach rechts (spät). Die Zeiten sind <b>ungefähr</b>: Bei jego aus der Dokumentation und den Dateizeiten, bei den anderen <b>nur aus Änderungszeiten der Dateien</b> in <code>arbeit/</code> (ich habe fremde Skripte weder ausgeführt noch die Aussagen der Autoren geprüft). Gefüllt aus <code>dokumentation.md</code>, die Datei selbst bleibt unverändert.</div>
+
+<div class="box">
+  <h2>Zeitachse je Person</h2>
+  <div class="legende">
+    <span><i style="background:#2e8b57"></i>GETESTET (von der Person/Claude ausgeführt und geprüft)</span>
+    <span><i style="background:#79B8FF"></i>IMPLEMENTIERT (gebaut, nicht oder nur teilweise geprüft)</span>
+    <span><i style="background:#F2A541"></i>VORSCHLAG / Entwurf</span>
+    <span><i style="background:#6b7a99"></i>nur gelesen / Status unbekannt</span>
+  </div>
+  <div class="filter" id="filter"></div>
+  <div id="chart"></div>
+</div>
+
+<div class="box">
+  <h2>Übergaben und Abhängigkeiten (wer hat wem etwas geliefert)</h2>
+  <table id="uebergaben"><thead><tr><th>Zeit</th><th>Von</th><th>An</th><th>Was</th><th>Status</th></tr></thead><tbody></tbody></table>
+</div>
+
+<div class="box">
+  <h2>Alle Beiträge im Detail</h2>
+  <table id="detail"><thead><tr><th>Person</th><th>Zeit (ca.)</th><th>Beitrag</th><th>Wie</th><th>Status</th><th>Beleg</th></tr></thead><tbody></tbody></table>
+  <p class="hinweis">Beleg: <b>Doku</b> = Eintrag in <code>dokumentation.md</code> (eigene Arbeit mit Claude); <b>Dateizeit</b> = letzte Änderungszeit der Dateien, fremde Arbeit nur gelesen. Auffällig: <code>docs/STATUS.md</code> enthält seit 22:46 nur eine aktualisierte Zeile (KI 6, jego), alle anderen Zeilen stehen weiter auf 11:15 (OFFEN); <code>docs/log/</code> enthält nur die Übergabenotiz von jego (22:46). Die Beiträge von jost, lome, lku und thpa sind im Teamstatus nicht abgebildet; lome hat seit ca. 20:50 keine Änderungen. Mehrere Lagebild-Oberflächen entstehen parallel (jego, lome, lku): Abstimmung nötig.</p>
+</div>
+
+<script>
+  // Zeiten in Stunden (Dezimal) am 16.12.2026. st: G = GETESTET, I = IMPLEMENTIERT, V = VORSCHLAG, L = nur gelesen/unbekannt
+  const P = ["jego", "jost", "lome", "lku", "thpa"];
+  const B = [
+    // jego (Beleg: Doku + Dateizeit)
+    { p: "jego", a: 13.67, e: 14.0,  t: "arcpy-Umgebung", wie: "ArcGIS-Pro-Python gefunden, config.yaml, Import getestet (nach Anmeldung in Pro)", st: "G", beleg: "Doku" },
+    { p: "jego", a: 14.0,  e: 14.7,  t: "GTFS-Rohdaten, RE1-Fahrten", wie: "VRS-GTFS gesichtet, RE1 gefunden (Hamm–Aachen), 49 Fahrten als CSV", st: "G", beleg: "Doku" },
+    { p: "jego", a: 15.8,  e: 16.2,  t: "Dashboard v1", wie: "Karte, KPIs, Zugliste, Linienweg (shapes.txt) auf Basis der Ergebnisse von jost", st: "G", beleg: "Doku (headless Edge)" },
+    { p: "jego", a: 16.9,  e: 17.1,  t: "Notizen / Analyse lome-Fahrweg", wie: "notizen.md, Ursachen der Ungenauigkeit eingegrenzt (nur Analyse)", st: "V", beleg: "Doku" },
+    { p: "jego", a: 17.7,  e: 18.1,  t: "Warnungen DWD/NINA", wie: "warnungen_holen.py, 10 Tests, Lauf gegen echte Dienste", st: "G", beleg: "Doku" },
+    { p: "jego", a: 19.0,  e: 19.6,  t: "Warnungen: Linienfilter + Dashboard", wie: "Filter auf Linienweg, 16 Tests, Kachel/Liste/Flächen im Dashboard", st: "G", beleg: "Doku" },
+    { p: "jego", a: 19.6,  e: 20.05, t: "Zugnummer + Follow-me", wie: "VRS-trip_id-Präfix als Kandidat (45 von 51), Follow-me-Karte; db-rest blockiert", st: "I", beleg: "Doku" },
+    { p: "jego", a: 20.05, e: 20.5,  t: "Experience-Vorlage + JS-App", wie: "Layerdaten, publish-Skript (ungetestet), README; eigene App mit Maps SDK", st: "I", beleg: "Doku" },
+    { p: "jego", a: 20.5,  e: 21.2,  t: "App: Live/SSO, Netz, Warnungen, Pfeile, Gleis", wie: "StreamLayer + OAuth (eigene Client-ID), DB Netz, Richtungspfeile, Soll-Gleis; Live ungetestet", st: "I", beleg: "Doku" },
+    { p: "jego", a: 21.2,  e: 21.9,  t: "App: DB-Darstellung, Symbol, Folgen, Assistent", wie: "Dunkel/DB-Umschalter, Linien-Piktogramm, Folgen des Zuges, regelbasierter Assistent, Start NRW; Screenshot der Momentaufnahme", st: "I", beleg: "Doku (Uhrzeiten ca.)" },
+    { p: "jego", a: 21.9,  e: 22.15, t: "Umstiege NRW", wie: "build_umstiege.py (VRS, 31 Bahnhöfe, Mindestzeit aus transfers.txt), Umstiege-Karte", st: "I", beleg: "Doku / Dateizeit" },
+    { p: "jego", a: 22.15, e: 22.5,  t: "Deutschland-Betrieb + Umstiege bundesweit", wie: "4000 Züge, Maßstab, build_umstiege_de.py (gtfs.de, Annahme 5 min); mit simuliertem Zug geprüft", st: "I", beleg: "Doku (Uhrzeiten ca.)" },
+    { p: "jego", a: 22.5,  e: 22.77, t: "Ausschnittsliste, Zugart-Filter, Baustellen", wie: "Liste nach Kartenausschnitt, Filter, Baustellen-Layer + Widget (Daten von lome), Warnungen nur bei Treffer", st: "I", beleg: "Doku (Uhrzeiten ca.)" },
+    { p: "jego", a: 22.77, e: 23.22, t: "Übergabe, Zugnummern-JS, Wasserfall", wie: "docs/log-Notiz, STATUS-Zeile, übergabe.html, zugnummern.js (Skript lief), Wasserfall aktualisiert, stündliche Doku 23:13", st: "I", beleg: "Doku / Dateizeit" },
+    // jost (Beleg: Dateizeit)
+    { p: "jost", a: 14.2,  e: 15.85, t: "Positionspipeline (GeoAnalytics Engine)", wie: "Download GTFS/RT, Fahrplan je Linie, Echtzeit-Match, Plots; Aufzeichnungen 14:45/14:57/15:49", st: "L", beleg: "Dateizeit" },
+    { p: "jost", a: 16.4,  e: 17.55, t: "Variante ohne Engine + REST/Velocity-Sender", wie: "Parquet, Paket interpolation_engine, Replay, REST-Dienst, Schema, Tests", st: "L", beleg: "Dateizeit" },
+    { p: "jost", a: 20.75, e: 21.2,  t: "Alle Linien aufbereitet", wie: "--all-routes, Haltepositionen nie rückwärts, neue GeoJSON, Tests (CHANGELOG)", st: "L", beleg: "Dateizeit" },
+    { p: "jost", a: 21.33, e: 22.4,  t: "Umstellung Standard-Pipeline, Linien-Plots", wie: "Snapshot „vor-umstellung-standard“ 21:20, Konfiguration, Tests, Plots je Linie (alle_linien, 22:17); Inhalt nicht geprüft", st: "L", beleg: "Dateizeit" },
+    // lome
+    { p: "lome", a: 14.18, e: 14.65, t: "GTFS-Aufbereitung", wie: "gtfs_vorschau, Züge je Tag, RE1-Bahnhöfe (arcpy)", st: "L", beleg: "Dateizeit" },
+    { p: "lome", a: 16.1,  e: 16.72, t: "InfraGO-Netz und Fahrweg", wie: "Netzvergleich AGOL vs. WFS, kürzester Weg je Halt (Umwegfaktor bis 2,9)", st: "L", beleg: "Dateizeit" },
+    { p: "lome", a: 17.05, e: 18.1,  t: "ServiceAlerts und Störungsabschnitte", wie: "Alerts prüfen, Abschnitte zuordnen, Notebook stoerungsabschnitte", st: "L", beleg: "Dateizeit" },
+    { p: "lome", a: 20.05, e: 20.8,  t: "Lagebild-App (Prototyp) + Design-Prompt", wie: "app/ mit lokalem Server (Token aus Pro-Sitzung), design_dark_mobility_intelligence.md", st: "V", beleg: "Dateizeit / README" },
+    // lku
+    { p: "lku", a: 17.0,   e: 17.1,  t: "InfraGO → ArcGIS Online", wie: "Daten aufbereiten, Veröffentlichen in Stufen (Trockenlauf/--ausfuehren)", st: "L", beleg: "Dateizeit" },
+    { p: "lku", a: 17.7,   e: 18.1,  t: "Netz-Prototyp (web/)", wie: "Maps SDK, OAuth, Layer aus Sandbox, Designvarianten A/B/C", st: "V", beleg: "Dateizeit / README" },
+    { p: "lku", a: 19.7,   e: 21.25, t: "web/ überarbeitet + WebMap", wie: "layerstil.js, webmap_bauen.py (PKCE), vorschau-zuege.html", st: "V", beleg: "Dateizeit" },
+    { p: "lku", a: 23.08, e: 23.19, t: "Neue App app2-lagezentrum/", wie: "index.html, mockup.html, style.css, config.js, tools/felder_lesen.py (23:05–23:11); Inhalt nicht geprüft", st: "L", beleg: "Dateizeit" },
+    { p: "lku", a: 21.25,  e: 22.67, t: "web/ weiter bearbeitet", wie: "vorschau-zuege.html, layerstil.js, style.css, config.js bis 22:40 geändert; Inhalt nicht geprüft", st: "V", beleg: "Dateizeit" },
+    // thpa
+    { p: "thpa", a: 14.1,  e: 14.2,  t: "config.yaml", wie: "Projektkonfiguration", st: "L", beleg: "Dateizeit" },
+    { p: "thpa", a: 17.3,  e: 18.05, t: "Velocity-HTTP-Receiver", wie: "Entwurf mit 7 offenen Punkten, feed_anlegen/sende_test (NICHT GETESTET laut Autor)", st: "V", beleg: "Dateizeit / README" },
+    { p: "thpa", a: 19.6,  e: 21.05, t: "Sender-Schleife", wie: "sendet Positionen laufend an den Receiver; Log: 6 Züge, HTTP 200 (bis 21:01)", st: "L", beleg: "Dateizeit / Log" },
+    { p: "thpa", a: 21.37, e: 21.8,  t: "Messung Skalierung alle Linien", wie: "messung_skalierung.py + Bericht; sender_schleife.py um --alle-linien erweitert", st: "L", beleg: "Dateizeit" },
+    { p: "thpa", a: 22.98, e: 23.17, t: "Paket zugpositionen-sender-1.0", wie: "app.py, test_app.py, bauen.py, README, ZIP (22:59–23:10); Inhalt und Tests nicht geprüft", st: "L", beleg: "Dateizeit" },
+    { p: "thpa", a: 21.8,  e: 22.12, t: "Sender-Schleife alle Linien", wie: "Log: ~1.600 Züge, ~1 MB je Nachricht, HTTP-POSTs ohne Fehler laut Log (bis 22:07)", st: "L", beleg: "Dateizeit / Log" }
+  ];
+  const U = [
+    ["15:49", "jost", "jego", "Ergebnis-CSVs der Positionsberechnung (Snapshot 14:57)", "L"],
+    ["17:20", "jost", "thpa", "Schema train_positions.schema.json / Positionen für den Receiver", "L"],
+    ["17:00", "lku", "alle", "InfraGO-Netz als Layer in der Sandbox (DB Netz)", "L"],
+    ["16:42", "lome", "(offen)", "InfraGO-Fahrweg könnte die Linie aus shapes.txt ersetzen; Genauigkeit offen", "V"],
+    ["19:38", "thpa", "Sandbox", "Sender-Schleife → Velocity-Feed → Stream-Layer JZJ_Zugpositionen_RE1_Receiver", "L"],
+    ["19:31", "jego", "jego", "Warnungen.js aus warnungen_holen.py in Dashboard und App", "G"],
+    ["20:50", "Sandbox", "jego", "Stream-Layer (Felder, keine Zugnummer) + DB Netz in meiner App (Live-Teil ungetestet)", "I"],
+    ["21:00", "jego", "alle", "OAuth-App-Item 2fe1…cd3f in der Sandbox (Client-ID XiEU…, öffentlich)", "I"],
+    ["21:45", "thpa", "Sandbox", "Sender-Schleife mit --alle-linien: ~1.600 Züge im Stream (laut Log)", "L"],
+    ["ca. 22:15", "jost", "jego", "Fahrplan-ZIP (gtfs.de) und Positionstabellen als Quelle für bundesweite Umstiegsdaten (nur gelesen)", "L"],
+    ["ca. 22:40", "lome", "jego", "stoerungsabschnitte.geojson (Stand 17:04 UTC) als Basis für den Baustellen-Layer (nur gelesen, kopiert)", "L"],
+    ["23:08", "lku", "(offen)", "Weitere Lagebild-Oberfläche app2-lagezentrum/ – parallel zu jego, lome, lku web/ (Abstimmung offen)", "L"],
+    ["23:05", "thpa", "(offen)", "Sender als verpacktes Programm zugpositionen-sender-1.0 (ZIP) – Zweck laut Dateien, nicht geprüft", "L"],
+    ["22:46", "jego", "Team", "Übergabenotiz docs/log/2026-12-16_2246_jego.md, STATUS-Zeile KI 6, Zugnummern-JS (45 RE1-Fahrten, unbestätigt)", "I"]
+  ];
+  const FARBE = { G: "#2e8b57", I: "#79B8FF", V: "#F2A541", L: "#6b7a99" };
+  const TXT = { G: "GETESTET", I: "IMPLEMENTIERT", V: "VORSCHLAG", L: "nur gelesen" };
+  const hhmm = (h) => String(Math.floor(h)).padStart(2, "0") + ":" + String(Math.round((h % 1) * 60)).padStart(2, "0");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  let filter = "alle";
+  function zeichne() {
+    const T0 = 13.5, T1 = 23.4, L = 70, R = 20, W = 1180, laneH = 74, H = 38 + P.length * laneH, px = (h) => L + (h - T0) / (T1 - T0) * (W - L - R);
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Wasserfall der Beiträge je Person">`;
+    for (let h = 14; h <= 23; h++) s += `<line x1="${px(h)}" x2="${px(h)}" y1="26" y2="${H - 6}" stroke="#79B8FF" stroke-opacity=".15"/><text x="${px(h)}" y="18" fill="#DDE6F5" font-size="11" text-anchor="middle">${h}:00</text>`;
+    P.forEach((p, i) => {
+      const y0 = 32 + i * laneH;
+      s += `<rect x="0" y="${y0}" width="${W}" height="${laneH - 4}" fill="${i % 2 ? "#10192B" : "#12203a"}" opacity=".7"/><text x="8" y="${y0 + laneH / 2}" fill="#FFB75A" font-size="14" font-weight="700">${p}</text>`;
+      const bs = B.filter((b) => b.p === p && (filter === "alle" || filter === b.p)).sort((a, b) => a.a - b.a);
+      const ende = []; // Reihen, damit sich Balken nicht ueberdecken
+      for (const b of bs) {
+        let r = ende.findIndex((e) => e <= b.a + 0.01); if (r < 0) { r = ende.length; ende.push(0); } ende[r] = b.e;
+        const x = px(b.a), w = Math.max(6, px(b.e) - px(b.a)), y = y0 + 4 + r * 22;
+        s += `<g><title>${esc(b.p)} · ${hhmm(b.a)}–${hhmm(b.e)} (ca.)\n${esc(b.t)}\n${esc(b.wie)}\n${TXT[b.st]} · Beleg: ${esc(b.beleg)}</title>
+          <rect x="${x}" y="${y}" width="${w}" height="19" rx="4" fill="${FARBE[b.st]}" opacity=".92"/>
+          <text x="${x + 5}" y="${y + 13}" fill="${b.st === "I" || b.st === "V" ? "#10192B" : "#FFFFFF"}" font-size="11" font-weight="600" style="pointer-events:none">${esc(b.t.length * 6.1 > w ? b.t.slice(0, Math.max(0, Math.floor(w / 6.1) - 1)) + (w > 40 ? "…" : "") : b.t)}</text></g>`;
+      }
+    });
+    $("#chart").innerHTML = s + "</svg>"; $("#chart").scrollLeft = 1e6;   // zuletzt: neueste Beiträge sichtbar, nach links scrollen für den Anfang
+  }
+  const $ = (q) => document.querySelector(q);
+  $("#filter").innerHTML = ["alle", ...P].map((p) => `<button data-p="${p}" class="${p === filter ? "an" : ""}">${p}</button>`).join("");
+  $("#filter").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; filter = b.dataset.p; document.querySelectorAll("#filter button").forEach((x) => x.classList.toggle("an", x === b)); zeichne(); });
+  zeichne();
+  $("#uebergaben tbody").innerHTML = U.map((u) => `<tr><td>${u[0]}</td><td><b>${u[1]}</b></td><td>${u[2]}</td><td>${esc(u[3])}</td><td><span class="st">${TXT[u[4]]}</span></td></tr>`).join("");
+  $("#detail tbody").innerHTML = B.slice().sort((a, b) => a.a - b.a).map((b) => `<tr><td><b>${b.p}</b></td><td>${hhmm(b.a)}–${hhmm(b.e)}</td><td>${esc(b.t)}</td><td>${esc(b.wie)}</td><td><span class="st" style="border-left:4px solid ${FARBE[b.st]}">${TXT[b.st]}</span></td><td>${esc(b.beleg)}</td></tr>`).join("");
+</script>
+</body>
+</html>
+
+
+
+
+
