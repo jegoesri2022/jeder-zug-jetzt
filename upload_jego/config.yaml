@@ -1,0 +1,26 @@
+# Lokale Umgebung von jego – ArcGIS Pro / arcpy
+# Status: VORSCHLAG (Pfade gefunden, arcpy-Import noch NICHT getestet)
+# Keine Zugangsdaten oder Tokens hier ablegen – dafuer lokale .env nutzen.
+
+arcgis_pro:
+  version: "3.7.0.1901"            # aus Registry HKLM\SOFTWARE\ESRI\ArcGISPro
+  install_dir: 'C:\Program Files\ArcGIS\Pro\'
+
+python:
+  # Standard-Umgebung von ArcGIS Pro (enthaelt arcpy und arcgis API for Python)
+  env_name: arcgispro-py3
+  env_dir: 'C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3'
+  interpreter: 'C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\python.exe'
+  conda: 'C:\Program Files\ArcGIS\Pro\bin\Python\Scripts\conda.exe'   # Annahme, nicht geprueft
+
+arcpy:
+  # Workspace fuer arcpy.env (lokal halten, nicht im OneDrive-Ordner)
+  env:
+    workspace: 'C:\Temp\jzj\scratch.gdb'
+    scratchWorkspace: 'C:\Temp\jzj\scratch.gdb'
+    overwriteOutput: true
+
+# Hinweise
+# - arcpy laeuft nur mit dem Interpreter oben (bzw. einem Klon davon), nicht mit Standard-Python.
+# - Eigene Umgebung bei Bedarf als Klon ausserhalb des synchronisierten Ordners anlegen:
+#   conda create --clone arcgispro-py3 --name jzj-py3 (Pfad z. B. %LOCALAPPDATA%\ESRI\conda\envs)

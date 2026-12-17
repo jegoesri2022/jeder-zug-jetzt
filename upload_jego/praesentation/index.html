@@ -1,0 +1,231 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeder Zug. Jetzt. – Präsentation</title>
+<style>
+  :root { --navy:#10192B; --blau:#14233C; --akzent:#F2A541; --glow:#FFB75A; --netz:#79B8FF; --text:#FFFFFF; --sek:#DDE6F5; --rand:#26385a; --ok:#3DBB6D; --rot:#E5484D; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #070d19; color: var(--sek); font-family: "Segoe UI", system-ui, Arial, sans-serif; overflow: hidden; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center; }
+  .slide { position: absolute; inset: 0; background: radial-gradient(1200px 700px at 80% -10%, #1b3157 0%, var(--navy) 60%); padding: 48px 64px; display: none; flex-direction: column; overflow: hidden; }
+  .slide.an { display: flex; animation: ein .45s ease; }
+  @keyframes ein { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  h1 { margin: 0; color: var(--text); font-size: 56px; line-height: 1.05; } h1 b { color: var(--akzent); }
+  h2 { margin: 0 0 18px; color: var(--text); font-size: 36px; } h2::after { content: ""; display: block; width: 70px; height: 4px; background: var(--akzent); margin-top: 8px; border-radius: 2px; }
+  p, li { font-size: 20px; line-height: 1.5; } ul { margin: 6px 0; padding-left: 22px; } li { margin: 6px 0; }
+  .klein { font-size: 14px; opacity: .8; } code { background: #0c1424; color: var(--glow); padding: 1px 7px; border-radius: 4px; font-size: .88em; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 12px; color: #10192B; margin-right: 8px; vertical-align: 2px; }
+  .impl { background: var(--akzent); } .test { background: var(--ok); } .unb { background: var(--rot); color: #fff; } .off { background: #8a97b3; } .vor { background: var(--netz); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; min-height: 0; } .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--blau); border: 1px solid var(--rand); border-radius: 12px; padding: 16px 20px; } .card h3 { margin: 0 0 6px; color: var(--netz); font-size: 20px; }
+  .card p, .card li { font-size: 17px; }
+  .big { font-size: 44px; font-weight: 800; color: var(--glow); }
+  img.shot { width: 100%; border-radius: 10px; border: 1px solid var(--rand); box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  iframe { width: 100%; flex: 1; border: 1px solid var(--rand); border-radius: 10px; background: #10192B; }
+  table { width: 100%; border-collapse: collapse; font-size: 17px; } th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rand); vertical-align: top; } th { color: var(--netz); font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+  a { color: var(--netz); }
+  .fuss { position: absolute; left: 64px; right: 64px; bottom: 16px; display: flex; justify-content: space-between; font-size: 12px; opacity: .6; }
+  /* Kreislauf */
+  .kreis { display: flex; align-items: center; gap: 10px; margin: 20px 0; } .knoten { flex: 1; background: var(--blau); border: 2px solid var(--akzent); border-radius: 14px; padding: 16px; text-align: center; }
+  .knoten b { display: block; color: var(--glow); font-size: 22px; } .pfeil { color: var(--akzent); font-size: 34px; }
+  /* Titelszene */
+  .szene { position: relative; height: 290px; margin-top: 50px; }
+  .person svg { overflow: visible; } .person { position: absolute; bottom: 0; width: 170px; text-align: center; animation: huepf 1.1s ease-in-out infinite; }
+  .person:nth-child(2) { animation-delay: .15s; } .person:nth-child(3) { animation-delay: .3s; } .person:nth-child(4) { animation-delay: .45s; } .person:nth-child(5) { animation-delay: .6s; }
+  @keyframes huepf { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+  .arm { transform-origin: 50% 0; } .links { animation: winkL .55s ease-in-out infinite alternate; } .rechts { animation: winkR .55s ease-in-out infinite alternate; }
+  @keyframes winkL { from { transform: rotate(8deg); } to { transform: rotate(-24deg); } } @keyframes winkR { from { transform: rotate(-8deg); } to { transform: rotate(24deg); } }
+  .blase { position: absolute; top: -34px; left: 50%; transform: translateX(-50%); background: #fff; color: #10192B; font-weight: 800; font-size: 15px; padding: 4px 12px; border-radius: 14px; white-space: nowrap; }
+  .blase::after { content: ""; position: absolute; bottom: -7px; left: 50%; margin-left: -7px; border: 7px solid transparent; border-top-color: #fff; border-bottom: 0; }
+  .tasse { position: absolute; top: 0; font-size: 34px; animation: schweb 2.4s ease-in-out infinite; opacity: .9; } @keyframes schweb { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-22px) rotate(10deg); } }
+  .scope { position: absolute; left: 64px; right: 64px; bottom: 44px; }
+  .scope-kopf { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px; } .scope-kopf b { color: var(--glow); }
+  .scope-txt { font-weight: 800; color: var(--akzent); font-variant-numeric: tabular-nums; } .scope-txt.drueber { color: #ff6b70; animation: zittern .25s linear infinite; } @keyframes zittern { 0%,100% { transform: translateX(0); } 50% { transform: translateX(2px) rotate(.4deg); } }
+  .track { position: relative; height: 20px; background: #0c1424; border: 1px solid var(--rand); border-radius: 12px; }
+  .marke { position: absolute; left: 30%; top: 0; bottom: 0; border-left: 3px dashed var(--netz); z-index: 2; } .marke i { position: absolute; top: 24px; left: -9px; font-style: normal; font-size: 18px; }
+  .fuell { position: relative; height: 100%; width: 0; border-radius: 12px; background: linear-gradient(90deg, var(--akzent), var(--glow)); transition: width .25s linear, background .3s; } .fuell.rot { background: linear-gradient(90deg, var(--akzent) 30%, #E5484D); }
+  .rakete { position: absolute; right: -14px; top: -14px; font-size: 26px; transform: rotate(45deg); }
+  .scope-unter { font-size: 14px; color: var(--sek); margin-top: 6px; min-height: 20px; font-style: italic; }
+  .konf { position: absolute; width: 9px; height: 14px; top: -20px; opacity: .95; animation: fall linear forwards; } @keyframes fall { to { transform: translateY(760px) rotate(720deg); opacity: .9; } }
+  #nav { position: fixed; bottom: 10px; right: 14px; display: flex; gap: 8px; z-index: 9; } #nav button { background: var(--blau); color: var(--sek); border: 1px solid var(--rand); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 14px; } #nav button:hover { border-color: var(--akzent); }
+  #zaehler { position: fixed; bottom: 14px; left: 14px; font-size: 12px; opacity: .6; z-index: 9; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 Titel mit Vibecoding-Szene -->
+<section class="slide an" id="s1">
+  <div style="color:var(--netz);letter-spacing:.14em;font-size:14px;text-transform:uppercase">Esri AI-Hackathon · 16./17.12.2026</div>
+  <h1>Jeder Zug. <b>Jetzt.</b></h1>
+  <p style="margin:8px 0 0;font-size:24px;color:var(--sek)">Velocity × KI – Echtzeit-Lagen verstehen statt nur anzeigen</p>
+  <div class="szene" id="szene"><span class="tasse" style="left:150px">☕</span><span class="tasse" style="left:560px;animation-delay:.7s">⚡</span><span class="tasse" style="left:1000px;animation-delay:1.4s">☕</span></div>
+  <div class="scope">
+    <div class="scope-kopf"><span>Mindestziel: <b>1 Ereignis</b> in Velocity erkennen, KI erklärt, Layer</span><span id="scopeTxt" class="scope-txt">Scope: 0 %</span></div>
+    <div class="track"><div class="marke"><i>🏁</i></div><div class="fuell" id="fuell"><span class="rakete">🚀</span></div></div>
+    <div class="scope-unter" id="scopeUnter">Nur noch kurz …</div>
+  </div>
+  <div class="fuss"><span>Dark Mobility Intelligence · Illustration: Team beim Vibecoden (Spaß-Einstieg)</span><span></span></div>
+</section>
+
+<!-- 2 Idee -->
+<section class="slide" id="s2">
+  <h2>Die Idee: Pünktlichkeit verstehen</h2>
+  <p>Für Deutschland gibt es keine offenen GPS-Daten von Zügen – nur Fahrpläne und Echtzeit-Prognosen. Positionen werden <b>berechnet</b>. Unser Unterschied zu Live-Karten: nicht nur bewegte Züge, sondern <b>verstehen, wo und warum</b> es hakt.</p>
+  <div class="kreis">
+    <div class="knoten"><b>Velocity erkennt</b>auffälliger Abschnitt</div><div class="pfeil">→</div>
+    <div class="knoten"><b>KI erklärt</b>wahrscheinlich wegen …</div><div class="pfeil">→</div>
+    <div class="knoten"><b>Layer „KI-Meldungen“</b>zurück ins GIS</div><div class="pfeil">→</div>
+    <div class="knoten"><b>Lagebild</b>Karte, Liste, Datenstand</div>
+  </div>
+  <p class="klein">Leitplanken: Zahlen nur aus Daten · Ursachen nur als Vermutung · jeder Datenstand sichtbar · Replay und berechnete Positionen immer gekennzeichnet · KI schreibt nur in „KI-Meldungen“.</p>
+  <div class="card" style="margin-top:auto"><b>Ehrlich vorweg:</b> Der Kreislauf <i>Velocity → KI → Layer</i> ist in meinem Bereich <b>nicht</b> vorgeführt. Was ich zeigen kann, ist die Lagebild-Seite (Karte, Liste, Umstiege, Baustellen) auf Basis eines <b>Replays</b>.</div>
+</section>
+
+<!-- 3 App -->
+<section class="slide" id="s3">
+  <h2>Das Lagebild: Züge unterwegs (Rückfall-App, Maps SDK for JavaScript)</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Karte mit Richtungspfeilen, Linien-Symbol, Verspätungsfarbe</li>
+        <li>Zugliste nach Kartenausschnitt, Filter Regio / S-Bahn / Fern</li>
+        <li>Klick: Zug zoomen und folgen · Gleis der nächsten Ankunft (Plan)</li>
+        <li>Dunkel- und DB-Darstellung</li>
+        <li>Assistent (regelbasiert, <b>kein</b> Sprachmodell)</li>
+      </ul>
+      <p class="klein"><span class="tag impl">IMPLEMENTIERT</span>Momentaufnahme (Replay 16.12., 15:49) per Screenshot geprüft. Live-Stream mit SSO nicht ausgeführt. Positionen berechnet, keine GPS-Messung. Zugnummer = VRS-Präfix, unbestätigt.</p>
+    </div>
+    <div><img class="shot" src="assets/app_umstiege.png" alt="Screenshot der App mit Umstiege-Karte"></div>
+  </div>
+</section>
+
+<!-- 4 Umstiege + Baustellen -->
+<section class="slide" id="s4">
+  <h2>Umstiege und Baustellen in der Region</h2>
+  <div class="cols">
+    <div><img class="shot" src="assets/app_baustellen.png" alt="Screenshot mit Baustellen-Widget"></div>
+    <div>
+      <div class="card" style="margin-bottom:12px"><h3>Umstiege am nächsten Halt</h3><ul>
+        <li>NRW: Mindestzeit aus <code>transfers.txt</code> (z. B. Düsseldorf Hbf 8 min)</li>
+        <li>Bundesweit (gtfs.de): <b>Annahme 5 min</b>, gekennzeichnet</li>
+        <li>Anschlusszüge nur mit Sollzeiten</li></ul></div>
+      <div class="card"><h3>Baustellen &amp; Sperrungen</h3><ul>
+        <li>Keine offene Liste der DB InfraGO (strecken.info ohne API)</li>
+        <li>Basis: gtfs.de-ServiceAlerts, von lome auf 7 Abschnitte gelegt (Vermutung, Stand 17:04 UTC)</li>
+        <li>Widget nur bei Treffer im Kartenausschnitt</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Wasserfall -->
+<section class="slide" id="s5">
+  <h2>Teambeiträge im Wasserfall</h2>
+  <iframe src="../dokumentation_wasserfall.html" title="Wasserfall-Diagramm"></iframe>
+  <p class="klein" style="margin:8px 0 18px">Zeiten ungefähr: bei jego aus Doku und Dateizeiten, bei den anderen nur aus Änderungszeiten (gelesen, nicht geprüft). Zeitachse scrollbar. Eigenständig öffnen: <a href="../dokumentation_wasserfall.html" target="_blank">dokumentation_wasserfall.html</a></p>
+</section>
+
+<!-- 6 Doku -->
+<section class="slide" id="s6">
+  <h2>Doku: was wir wirklich haben</h2>
+  <div class="cols3">
+    <div class="card"><h3>Fortlaufende Chronik</h3><p><code>arbeit/jego/dokumentation.md</code> – jeder Schritt mit Status, stündlich aktualisiert, nichts gelöscht.</p></div>
+    <div class="card"><h3>Übergabe</h3><p><code>docs/log/2026-12-16_2246_jego.md</code> und <a href="../uebergabe_2026-12-16.html" target="_blank">HTML-Fassung</a>; STATUS-Zeile KI 6 gesetzt.</p></div>
+    <div class="card"><h3>Weitere Bausteine</h3><p>Zugnummern-JS (<code>zugnummern/</code>), Warnungs-Skript (16 Tests), Umstiege- und Baustellen-Aufbereitung.</p></div>
+  </div>
+  <table style="margin-top:20px">
+    <tr><th>Bereich</th><th>Status</th><th>Beleg / Einschränkung</th></tr>
+    <tr><td>Lagebild-App (Momentaufnahme)</td><td><span class="tag impl">IMPLEMENTIERT</span></td><td>Screenshot im Headless-Browser</td></tr>
+    <tr><td>Live-Pfad (SSO, Stream)</td><td><span class="tag off">OFFEN</span></td><td>nicht ausgeführt – bitte im angemeldeten Browser testen</td></tr>
+    <tr><td>Warnungs-Skript</td><td><span class="tag test">GETESTET</span></td><td>16 Tests ausgeführt</td></tr>
+    <tr><td>Zugnummer</td><td><span class="tag unb">UNBESTÄTIGT</span></td><td>VRS-Präfix, 45 RE1-Fahrten; echte Quelle offen</td></tr>
+    <tr><td>Kreislauf Velocity → KI → Layer</td><td><span class="tag off">OFFEN</span></td><td>in meinem Bereich nicht gebaut</td></tr>
+  </table>
+</section>
+
+<!-- 7 Offen -->
+<section class="slide" id="s7">
+  <h2>Was jetzt zählt</h2>
+  <div class="cols">
+    <div class="card"><h3>Entscheidungen fürs Team</h3><ul>
+      <li>Eine Hauptapp für die Demo (jego, lome, lku ×2, NOVA)?</li>
+      <li>Zugnummer: <code>trip_short_name</code> in <code>de_full</code> prüfen, sonst Nachschlage-Quelle</li>
+      <li>Baustellen: Auswertung regelmäßig neu laufen lassen</li>
+      <li>Die vier Demo-Momente aus dem Konzept belegen</li></ul></div>
+    <div class="card"><h3>Nächste Schritte</h3><ul>
+      <li>Live-Test der App mit SSO</li>
+      <li>Esri-Doku-Check (Stream-Rotation, Größenvariable)</li>
+      <li>KI-Erklärer an Velocity anbinden (Kernstück)</li>
+      <li>Generalprobe mit Replay, Datenstand überall sichtbar</li></ul></div>
+  </div>
+  <p class="klein" style="margin-top:auto">Positionen sind berechnet, keine GPS-Messung · Replay-Daten · Quellen: gtfs.de / DELFI (CC BY-SA 4.0), DB InfraGO (CC BY 4.0), VRS, Esri-Basiskarten.</p>
+</section>
+
+<div id="zaehler"></div>
+</div>
+<div id="nav"><button id="zur">←</button><button id="vor">→</button><button id="konf">🎉</button></div>
+<script>
+  // --- Skalierung 1280x720 auf Fenster ---
+  const stage = document.getElementById("stage");
+  const skal = () => { const s = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = `translate(-50%,-50%) scale(${s})`; };
+  addEventListener("resize", skal); skal();
+
+  // --- Figuren (SVG): 5 Personen, 4 mit kurzen Haaren, 1 mit langen Haaren; reine Illustration, keine Namen ---
+  const FIG = [
+    { haut: "#f1c8a0", haar: "#3b2a20", lang: false, shirt: "#79B8FF", text: "Läuft!" },
+    { haut: "#c58d63", haar: "#1c1410", lang: false, shirt: "#F2A541", text: "Es geht!!" },
+    { haut: "#f1c8a0", haar: "#c9892f", lang: true,  shirt: "#3DBB6D", text: "Wahnsinn!" },
+    { haut: "#8d5a3b", haar: "#120d0a", lang: false, shirt: "#E5484D", text: "Wie geil" },
+    { haut: "#e5b58a", haar: "#6b4a35", lang: false, shirt: "#B59BFF", text: "Deploy!" }
+  ];
+  const figSvg = (f) => `<svg viewBox="0 0 170 250" width="170" height="250">
+    ${f.lang ? `<path d="M52 62 Q48 120 62 132 L108 132 Q122 120 118 62 Z" fill="${f.haar}"/>` : ""}
+    <g class="arm links"><rect x="28" y="108" width="16" height="64" rx="8" fill="${f.shirt}" transform="rotate(35 36 112)"/><circle cx="20" cy="150" r="9" fill="${f.haut}"/></g>
+    <g class="arm rechts"><rect x="126" y="108" width="16" height="64" rx="8" fill="${f.shirt}" transform="rotate(-35 134 112)"/><circle cx="150" cy="150" r="9" fill="${f.haut}"/></g>
+    <rect x="46" y="100" width="78" height="86" rx="20" fill="${f.shirt}"/>
+    <circle cx="85" cy="62" r="30" fill="${f.haut}"/>
+    <path d="M55 56 Q58 28 85 28 Q112 28 115 56 Q100 44 85 46 Q70 44 55 56 Z" fill="${f.haar}"/>
+    <circle cx="74" cy="64" r="3.4" fill="#10192B"/><circle cx="96" cy="64" r="3.4" fill="#10192B"/>
+    <path d="M70 76 Q85 92 100 76 Q85 82 70 76 Z" fill="#fff" stroke="#10192B" stroke-width="2"/>
+    <rect x="30" y="188" width="110" height="10" rx="4" fill="#26385a"/><rect x="38" y="160" width="94" height="30" rx="4" fill="#0c1424" stroke="#79B8FF"/>
+    <text x="85" y="180" text-anchor="middle" font-size="11" fill="#FFB75A" font-family="Consolas,monospace">&gt; läuft_</text>
+  </svg>`;
+  const szene = document.getElementById("szene");
+  FIG.forEach((f, i) => { const d = document.createElement("div"); d.className = "person"; d.style.left = (30 + i * 232) + "px"; d.innerHTML = `<div class="blase">${f.text}</div>` + figSvg(f); szene.appendChild(d); });
+
+  // --- Sprechblasen wechseln, Scope-Balken schiesst übers Ziel (Spass; Inhalte aus unserer echten Arbeit) ---
+  const SPRUECHE = [["Läuft!", "Nur noch kurz …", "Der Pfeil dreht sich!", "Läuft!"], ["Es geht!!", "Ganz Deutschland? Klar.", "1.600 Züge!", "Es geht!!"],
+    ["Wahnsinn!", "Der Assistent kann Gleise", "Noch ein Layer!", "Wahnsinn!"], ["Wie geil", "16 MB Fahrplan im Browser", "Dark Mode UND DB-Mode", "Wie geil"], ["Deploy!", "Umstiegszeiten! Realistisch!", "Baustellen auch!", "Deploy!"]];
+  const bl = [...document.querySelectorAll(".blase")]; let sp = 0;
+  setInterval(() => { sp++; bl.forEach((b, k) => { b.textContent = SPRUECHE[k][sp % SPRUECHE[k].length]; }); }, 2200);
+  const UNTER = [[0, "Nur noch kurz die Karte …"], [30, "Mindestziel erreicht! (fast – der KI-Kreislauf fehlt noch)"], [45, "Ach, ein Umstiege-Widget geht ja noch …"], [60, "… und Baustellen. Und ganz Deutschland!"], [80, "Wer hat eigentlich 16 MB Fahrplan eingebaut?"], [100, "Wir sind etwas übers Ziel hinausgeschossen. 🚀"]];
+  let pct = 0, scopeTimer = null;
+  function scopeStart() { clearInterval(scopeTimer); pct = 0; scopeTimer = setInterval(() => {
+    pct = pct >= 340 ? 0 : pct + 3; const f = document.getElementById("fuell"), t = document.getElementById("scopeTxt");
+    f.style.width = Math.min(100, pct / 3.4) + "%"; f.classList.toggle("rot", pct > 100); t.textContent = "Scope: " + pct + " %"; t.classList.toggle("drueber", pct > 100);
+    document.getElementById("scopeUnter").textContent = (UNTER.filter((u) => pct / 3.4 >= u[0]).pop() || UNTER[0])[1]; }, 90); }
+  scopeStart();
+  // --- Konfetti ---
+  function konfetti(n = 60) {
+    const farben = ["#F2A541", "#79B8FF", "#3DBB6D", "#E5484D", "#FFFFFF", "#B59BFF"];
+    for (let i = 0; i < n; i++) {
+      const k = document.createElement("i"); k.className = "konf"; k.style.left = Math.random() * 1280 + "px"; k.style.background = farben[i % farben.length];
+      k.style.animationDuration = 2.5 + Math.random() * 2.5 + "s"; k.style.animationDelay = Math.random() * .8 + "s"; stage.appendChild(k); setTimeout(() => k.remove(), 6500);
+    }
+  }
+  document.getElementById("konf").onclick = () => konfetti();
+
+  // --- Navigation ---
+  const folien = [...document.querySelectorAll(".slide")]; let i = 0;
+  function zeige(n) { i = Math.max(0, Math.min(folien.length - 1, n)); folien.forEach((s, k) => s.classList.toggle("an", k === i)); document.getElementById("zaehler").textContent = `${i + 1} / ${folien.length}`; if (i === 0) konfetti(40); history.replaceState(null, "", "#" + (i + 1)); }
+  document.getElementById("vor").onclick = () => zeige(i + 1); document.getElementById("zur").onclick = () => zeige(i - 1);
+  addEventListener("keydown", (e) => { if (["ArrowRight", "PageDown", " "].includes(e.key)) zeige(i + 1); if (["ArrowLeft", "PageUp"].includes(e.key)) zeige(i - 1); if (e.key === "Home") zeige(0); if (e.key === "End") zeige(folien.length - 1); if (e.key === "k") konfetti(); });
+  zeige((parseInt(location.hash.slice(1)) || 1) - 1);
+</script>
+</body>
+</html>
+
+
+

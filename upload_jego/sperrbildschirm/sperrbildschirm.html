@@ -1,0 +1,34 @@
+﻿<!doctype html><meta charset="utf-8">
+<style>
+ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#10192B;font-family:"Segoe UI",Arial,sans-serif}
+ .bg{position:absolute;inset:0;background:radial-gradient(1400px 800px at 78% 20%,#1f3a68 0%,#14233C 45%,#0b1220 100%)}
+ svg{position:absolute;inset:0}
+ .t{position:absolute;left:110px;bottom:130px;color:#fff}
+ .t small{display:block;color:#79B8FF;letter-spacing:.3em;font-size:22px;text-transform:uppercase;margin-bottom:14px}
+ .t h1{margin:0;font-size:112px;line-height:1;font-weight:800}.t h1 b{color:#F2A541;text-shadow:0 0 40px rgba(255,183,90,.55)}
+ .t p{margin:18px 0 0;font-size:34px;color:#DDE6F5;opacity:.9}
+</style>
+<div class="bg"></div>
+<svg width="1920" height="1080" viewBox="0 0 1920 1080">
+ <defs>
+  <filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="raster" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#79B8FF" stroke-opacity=".06"/></pattern>
+ </defs>
+ <rect width="1920" height="1080" fill="url(#raster)"/>
+ <g fill="none" stroke="#79B8FF" stroke-linecap="round" filter="url(#g)">
+  <path d="M-40 820 C 300 760 520 560 860 600 S 1380 760 1620 520 S 1860 300 1980 260" stroke-width="5" opacity=".75"/>
+  <path d="M200 1100 C 420 820 760 880 980 700 S 1300 380 1500 300 S 1760 120 1960 80" stroke-width="3.5" opacity=".5"/>
+  <path d="M860 600 C 980 480 1100 520 1240 400 S 1440 220 1560 -20" stroke-width="3" opacity=".45"/>
+  <path d="M1040 690 C 1240 760 1400 900 1560 1100" stroke-width="3" opacity=".4"/>
+ </g>
+ <g filter="url(#g)">
+  <circle cx="860" cy="600" r="11" fill="#FFB75A"/><circle cx="1240" cy="400" r="9" fill="#FFB75A"/><circle cx="1620" cy="520" r="10" fill="#FFB75A"/>
+  <circle cx="980" cy="700" r="8" fill="#FFB75A"/><circle cx="1500" cy="300" r="8" fill="#FFB75A"/><circle cx="520" cy="610" r="7" fill="#79B8FF"/>
+  <circle cx="1380" cy="760" r="7" fill="#79B8FF"/><circle cx="1760" cy="190" r="7" fill="#79B8FF"/>
+  <!-- Zuege als Richtungspfeile -->
+  <g fill="#F2A541" stroke="#10192B" stroke-width="2"><path d="M1130 536 l30 -12 l-6 30 z" transform="rotate(-18 1140 540)"/><path d="M700 640 l30 -12 l-6 30 z" transform="rotate(-35 710 644)"/><path d="M1710 420 l30 -12 l-6 30 z" transform="rotate(-40 1720 424)"/></g>
+  <g fill="#E5484D" stroke="#10192B" stroke-width="2"><path d="M1400 360 l30 -12 l-6 30 z" transform="rotate(-30 1410 364)"/></g>
+  <g fill="#3DBB6D" stroke="#10192B" stroke-width="2"><path d="M560 590 l30 -12 l-6 30 z" transform="rotate(-20 570 594)"/><path d="M1300 790 l30 -12 l-6 30 z" transform="rotate(25 1310 794)"/></g>
+ </g>
+</svg>
+<div class="t"><small>Esri AI-Hackathon · 16./17.12.2026</small><h1>Jeder Zug. <b>Jetzt.</b></h1><p>Velocity × KI – Echtzeit-Lagen verstehen</p></div>

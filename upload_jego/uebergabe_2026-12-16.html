@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übergabe jego – 16.12.2026 22:46</title>
+<style>
+  :root { --navy:#10192B; --blau:#14233C; --akzent:#F2A541; --glow:#FFB75A; --netz:#79B8FF; --text:#FFFFFF; --sek:#DDE6F5; --rand:#26385a; --ok:#3DBB6D; --warn:#F2A541; --rot:#E5484D; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--navy); color: var(--sek); font: 15px/1.5 "Segoe UI", Arial, sans-serif; }
+  header { background: var(--blau); border-bottom: 3px solid var(--akzent); padding: 22px 6vw; }
+  header h1 { margin: 0; color: var(--text); font-size: 26px; } header h1 b { color: var(--akzent); }
+  header p { margin: 6px 0 0; color: var(--sek); font-size: 13.5px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 18px 6vw 50px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+  nav a { color: var(--netz); text-decoration: none; border: 1px solid var(--rand); border-radius: 14px; padding: 3px 12px; font-size: 13px; background: var(--blau); }
+  nav a:hover { border-color: var(--akzent); color: var(--glow); }
+  section { background: var(--blau); border: 1px solid var(--rand); border-radius: 10px; padding: 6px 20px 16px; margin-bottom: 18px; }
+  h2 { color: var(--netz); text-transform: uppercase; letter-spacing: .06em; font-size: 14px; margin: 16px 0 8px; }
+  ul { margin: 6px 0; padding-left: 20px; } li { margin: 5px 0; }
+  code { background: var(--navy); color: var(--glow); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 10px; color: #10192B; margin-right: 6px; vertical-align: 1px; }
+  .impl { background: var(--akzent); } .test { background: var(--ok); } .unb { background: var(--rot); color: #fff; } .off { background: #8a97b3; }
+  .hinweis { border-left: 4px solid var(--akzent); background: var(--navy); padding: 8px 14px; border-radius: 0 6px 6px 0; margin: 10px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 10px 0; }
+  .kpi { background: var(--navy); border-radius: 8px; padding: 10px 14px; } .kpi b { display: block; font-size: 24px; color: var(--glow); }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rand); vertical-align: top; } th { color: var(--netz); font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; }
+  .diff { font-family: Consolas, monospace; font-size: 12.5px; background: var(--navy); border-radius: 6px; padding: 10px 12px; overflow-x: auto; white-space: pre-wrap; }
+  .del { color: #ff8b8f; } .add { color: #7be0a1; }
+  footer { text-align: center; color: var(--sek); opacity: .7; font-size: 12px; padding: 0 0 26px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Übergabe <b>jego</b> – 16.12.2026 22:46</h1>
+  <p>Jeder Zug. Jetzt. · Esri AI-Hackathon · Quelle: <code>docs/log/2026-12-16_2246_jego.md</code> · Chronik: <code>arbeit/jego/dokumentation.md</code><br>Rolle nicht angegeben, jego (Lagebild-App/Dashboard, Daten) angenommen.</p>
+</header>
+<main>
+  <div class="grid">
+    <div class="kpi"><b>Momentaufnahme</b>Replay 16.12. 15:49, nur per Screenshot geprüft</div>
+    <div class="kpi"><b>Live-Pfad</b>SSO/Stream nicht ausgeführt</div>
+    <div class="kpi"><b>16 Tests</b>Warnungs-Skript, von mir ausgeführt</div>
+  </div>
+  <nav>
+    <a href="#erledigt">Erledigt</a><a href="#erkenntnisse">Erkenntnisse</a><a href="#dateien">Dateien &amp; Items</a><a href="#blocker">Blocker</a><a href="#vorschlaege">Vorschläge fürs Team</a><a href="#naechster">Nächster Schritt</a><a href="#status">STATUS-Diff</a>
+  </nav>
+
+  <section id="erledigt">
+    <h2>Erledigt</h2>
+    <div class="hinweis">Alles nur als <b>Momentaufnahme</b> (Replay) per Screenshot in Headless-Edge angesehen. Nicht Getestetes steht höchstens als IMPLEMENTIERT.</div>
+    <ul>
+      <li><span class="tag impl">IMPLEMENTIERT</span>JS-App „Züge unterwegs“ (Maps SDK 5.2): Zugliste, Richtungspfeile, Zielbahnhof, Linien-Piktogramm, Folgen des gewählten Zuges, Gleis der nächsten Ankunft (Plan), Dunkel-/DB-Darstellung, Startansicht NRW.</li>
+      <li><span class="tag impl">IMPLEMENTIERT</span>Zugnummer = VRS-trip_id-Präfix (45 von 51 Fahrten) – Bedeutung <b>unbestätigt</b>.</li>
+      <li><span class="tag impl">IMPLEMENTIERT</span>Live-Variante: StreamLayer + OAuth (eigene App-ID, SSO), DB-Netz-Layer, bis 4000 Züge, maßstabsabhängige Symbole – <b>nicht getestet</b>.</li>
+      <li><span class="tag impl">IMPLEMENTIERT</span>Regelbasierter Assistent (kein Sprachmodell): Verspätungsgründe, Umstiege, Warnungen; nur eine Frage per Screenshot geprüft.</li>
+      <li><span class="tag impl">IMPLEMENTIERT</span>Umstiege-Karte am nächsten Halt: NRW (VRS, Mindestzeit aus <code>transfers.txt</code>) und bundesweit (gtfs.de, Annahme 5 min); bundesweiter Pfad nur mit simuliertem Zug geprüft.</li>
+      <li><span class="tag impl">IMPLEMENTIERT</span>Zugliste/Kennzahlen nach Kartenausschnitt, Zugart-Filter (Standardansicht geprüft).</li>
+      <li><span class="tag impl">IMPLEMENTIERT</span>Layer und Widget „Baustellen &amp; Sperrungen“ (Daten von lome, nur gelesen); Warnungen nur bei Treffer in der Region. Fall „Warnung vorhanden“ nicht gesehen.</li>
+      <li><span class="tag test">GETESTET</span>Warnungs-Skript <code>warnungen/</code> mit 16 Tests (von mir ausgeführt).</li>
+      <li><span class="tag impl">IMPLEMENTIERT</span>Wasserfall-Diagramm der Teambeiträge (<code>dokumentation_wasserfall.html</code>), per Screenshot geprüft.</li>
+      <li><span class="tag off">Skript lief durch</span>Python-Aufbereitung (arcpy/GTFS, <code>build_*.py</code>), Ergebnisdateien erzeugt.</li>
+    </ul>
+  </section>
+
+  <section id="erkenntnisse">
+    <h2>Erkenntnisse (mit Beleg)</h2>
+    <ul>
+      <li>VRS-GTFS enthält <code>transfers.txt</code> (1.682 Mindest-Umsteigezeiten, z. B. Düsseldorf Hbf 480 s); gtfs.de hat keine. Beleg: <code>build_umstiege.py</code>, <code>build_umstiege_de.py</code>.</li>
+      <li>Der Sandbox-Stream <code>JZJ_Zugpositionen_RE1_Receiver</code> liefert laut thpa-Log ~1.600 Züge (alle Linien, gtfs.de-trip_id), aber <b>keine Zugnummer</b>.</li>
+      <li>db-rest nicht auflösbar (DNS) → <span class="tag unb">BLOCKIERT</span>. Das VRS-Präfix wirkt intern (26820–26825); echte RRX-Nummern vermutlich 10xxx.</li>
+      <li>Keine offene, maschinenlesbare Liste der Baustellen/Sperrungen (strecken.info ohne freigegebene API). Verfügbar nur gtfs.de-ServiceAlerts, von lome auf 7 Abschnitte gelegt (Vermutung, Stand 16.12. 17:04 UTC).</li>
+      <li>Die Esri-Skills aus CLAUDE.md §2a waren in dieser Session <b>nicht verfügbar</b>; vor der Demo gegen die Esri-Doku prüfen.</li>
+      <li>Headless-Rendering der Karte ist unzuverlässig (einzelne leere Läufe) – kein App-Fehler.</li>
+    </ul>
+  </section>
+
+  <section id="dateien">
+    <h2>Geänderte/neue Dateien und ArcGIS-Online-Items</h2>
+    <table>
+      <tr><th>Bereich</th><th>Pfad / Item</th></tr>
+      <tr><td>App</td><td><code>arbeit/jego/experience/app/</code>: <code>index.html</code>, <code>zuege.js</code>, <code>nummern.js</code>, <code>gleise.js</code>, <code>halte.js</code>, <code>umstiege.js</code>, <code>umstiege_de.js</code> (16 MB), <code>baustellen.js</code>, <code>netz.js</code>, <code>warnungen.js</code></td></tr>
+      <tr><td>Aufbereitung</td><td><code>arbeit/jego/experience/</code>: <code>build_layerdaten.py</code>, <code>build_gleise.py</code>, <code>build_umstiege.py</code>, <code>build_umstiege_de.py</code>, <code>build_baustellen.py</code>, <code>publish_zuege.py</code> (nicht getestet), <code>README.md</code></td></tr>
+      <tr><td>Weitere</td><td><code>arbeit/jego/dashboard/</code>, <code>warnungen/</code>, <code>dokumentation.md</code>, <code>dokumentation_wasserfall.html</code>, <code>notizen.md</code></td></tr>
+      <tr><td>ArcGIS Online</td><td>Sandbox <code>sandbox-esridech</code>: Browser-App-Item „JZJ Zuege-App localhost:5173 (jego)“ (<code>2fe1200f56c94ef589a5ca2e23cbcd3f</code>, Client-ID öffentlich, kein Secret). Nur gelesen: Stream-Item <code>5823fc31…</code>, Feature Service „DB Netz“.</td></tr>
+      <tr><td>Fremde Bereiche</td><td>jost, lome, lku, thpa nur gelesen. Keine Zugangsdaten oder Tokens in Dateien.</td></tr>
+    </table>
+  </section>
+
+  <section id="blocker">
+    <h2>Blocker</h2>
+    <ul>
+      <li>Live-Test der App (SSO im Browser) von hier nicht möglich – bitte im angemeldeten Browser prüfen: Login, Stream, <code>data-received</code>-Format, Pfeil-Rotation (<code>bearing</code>), Größenvariable nach Maßstab, DB-Netz-Layer.</li>
+      <li>Zugnummer ungeklärt (kein Feld im Stream, db-rest nicht erreichbar).</li>
+      <li>Mindest-Umsteigezeit bundesweit nur Annahme (5 min).</li>
+      <li>Baustellen-Daten statisch (Stand 17:04 UTC), keine laufende Aktualisierung.</li>
+      <li><code>docs/STATUS.md</code> stand bis zu dieser Notiz auf 11:15 (alles OFFEN).</li>
+    </ul>
+  </section>
+
+  <section id="vorschlaege">
+    <h2>Entscheidungsvorschläge fürs Team</h2>
+    <table>
+      <tr><th>Frage</th><th>Optionen</th><th>Empfehlung &amp; Begründung</th></tr>
+      <tr><td>Welches Frontend gilt für die Demo (jego-JS-App, lome-App, lku-<code>web/</code>, NOVA/Experience Builder)?</td><td>Eine App wählen und Teile übernehmen · getrennt lassen</td><td>Eine Hauptapp, die anderen liefern Komponenten (Baustellenlayer, Netz). Drei parallele Karten; CLAUDE.md priorisiert den durchgängigen Kreislauf.</td></tr>
+      <tr><td>Zugnummer im Stream?</td><td>thpa ergänzt <code>zug_nr</code> aus geprüfter Quelle · VRS-Präfix beibehalten</td><td>Feld ergänzen, sobald die Quelle belegt ist. Das Präfix ist unbestätigt.</td></tr>
+      <tr><td>Baustellen/Sperrungen live?</td><td>lome-Auswertung regelmäßig neu laufen lassen · nur gtfs.de-Alerts direkt im Stream</td><td>Auswertung regelmäßig, Datenstand sichtbar. Es gibt keine offene Sperrungs-API.</td></tr>
+      <tr><td>Regio-Filter per Linienkürzel belassen?</td><td>Heuristik behalten · Routentyp/Betreiber aus dem Fahrplan</td><td>Routentyp aus dem Fahrplan nutzen, falls verfügbar.</td></tr>
+    </table>
+  </section>
+
+  <section id="naechster">
+    <h2>Nächster Schritt</h2>
+    <p>App im angemeldeten Browser live testen (Stream, SSO) und Befunde ergänzen; danach Esri-Doku-Check für Stream-Layer-Rotation und Größenvariable. Team: Frontend-Frage beim nächsten Abgleich klären.</p>
+  </section>
+
+  <section id="status">
+    <h2>STATUS-Diff (<code>docs/STATUS.md</code>, nur Zeile 47)</h2>
+    <div class="diff"><span class="del">- | KI 6: Lagebild-App mit NOVA | App | OFFEN | Prompts und Zeitaufwand mitschreiben |</span>
+<span class="add">+ | KI 6: Lagebild-App mit NOVA | App | IN ARBEIT | NOVA nicht genutzt; Rückfall-App per Maps SDK for JavaScript IMPLEMENTIERT (arbeit/jego/experience/app, Momentaufnahme per Screenshot geprüft, Live-Pfad ungetestet) · 22:46 · jego |</span></div>
+    <p>Andere Zeilen und <code>docs/ENTSCHEIDUNGEN.md</code> unverändert.</p>
+  </section>
+</main>
+<footer>Jeder Zug. Jetzt. · Übergabe jego · Positionen sind berechnet, keine GPS-Messung · Replay-Daten</footer>
+</body>
+</html>
